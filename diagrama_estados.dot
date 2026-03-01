@@ -1,0 +1,30 @@
+digraph Grafcet {
+	rankdir=LR;
+	node [shape=box];
+	ESPERA_E025 [label="Espera conector E025"];
+	ETAPA_000 [label="Etapa 000 - Inicio"];
+	ETAPA_001 [label="Etapa 001 - Verifica modo automatico"];
+	ETAPA_002 [label="Etapa 002 - Prepara valvulas de circuito de prueba"];
+	ETAPA_003 [label="Etapa 003 - Verifica condiciones iniciales"];
+	ETAPA_004 [label="Etapa 004 - En espera de inicio de ciclo"];
+	ETAPA_005 [label="Etapa 005 - Activa ciclo en marcha"];
+	ETAPA_006 [label="Etapa 006 - Prepara posicion de valvulas iniciales"];
+	ETAPA_007 [label="Etapa 007 - Tiempo retardo"];
+	ETAPA_008 [label="Etapa 008 - Activa bomba"];
+	ETAPA_009 [label="Etapa 009 - Espera posicion en sensor 1"];
+	ETAPA_010 [label="Etapa 010 - Prepara posicion de valvulas despues de sensor 1"];
+	ESPERA_E025 -> ETAPA_000 [label="e025"];
+	ETAPA_000 -> ETAPA_001 [label="avanzar"];
+	ETAPA_001 -> ETAPA_002 [label="avanzar"];
+	ETAPA_002 -> ETAPA_003 [label="avanzar"];
+	ETAPA_003 -> ETAPA_004 [label="avanzar"];
+	ETAPA_004 -> ETAPA_005 [label="avanzar"];
+	ETAPA_005 -> ETAPA_006 [label="avanzar"];
+	ETAPA_006 -> ETAPA_007 [label="avanzar"];
+	ETAPA_007 -> ETAPA_008 [label="avanzar"];
+	ETAPA_008 -> ETAPA_009 [label="avanzar"];
+	ETAPA_008 -> ETAPA_009 [label="e014"];
+	ETAPA_009 -> ETAPA_010 [label="avanzar"];
+	ETAPA_009 -> ETAPA_010 [label="sensor1_ok"];
+	ETAPA_010 -> ESPERA_E025 [label="e011"];
+}
